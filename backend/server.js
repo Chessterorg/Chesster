@@ -5,6 +5,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const gameRoutes = require("./routes/gameRoutes");
 const escrowRoutes = require("./routes/escrowRoutes");
+const healthRoutes = require("./routes/healthRoutes");
 const timerService = require("./services/timerService");
 const supabase = require("./config/supabase");
 
@@ -32,6 +33,7 @@ app.use(express.json());
 
 app.use("/api", gameRoutes);
 app.use("/api/escrow", escrowRoutes);
+app.use("/api", healthRoutes);
 
 app.get("/health", (req, res) => {
 	res.json({ status: "ok", message: "Chesster backend running" });
